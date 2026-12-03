@@ -1,0 +1,26 @@
+// main.ts — writes the last slice's farewell speech to /output/entry.txt.
+// Entry for make.fun bounty "The Last Slice Says Goodbye".
+// Run with Node 22: `node main.ts`
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const raw = readFileSync(join(here, "entry.txt"), "utf8");
+const text = raw.trim();
+const chars = [...text].length;
+if (chars < 1 || chars > 200) {
+  throw new Error(`entry.txt must be 1-200 characters, got ${chars}`);
+}
+if (!/\S/.test(text)) {
+  throw new Error("entry.txt must not be only white space");
+}
+// The bounty judges exactly one line: reject anything that spans lines.
+// A single trailing newline in entry.txt is fine — trim() above removes it.
+if (text.includes("\n")) {
+  throw new Error("entry.txt must be exactly one line");
+}
+mkdirSync("/output", { recursive: true });
+writeFileSync("/output/entry.txt", text, "utf8");
+console.log(`Wrote /output/entry.txt (${chars} characters).`);
+console.log(`Preview: ${text}`);
