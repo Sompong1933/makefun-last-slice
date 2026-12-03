@@ -1,0 +1,1 @@
+{"description":"One line: the farewell speech of the last slice of pizza, spoken just before someone eats it. Entry for make.fun's \"The Last Slice Says Goodbye\" bounty.","license":"MIT","main":"main.ts","name":"makefun-last-slice","scripts":{"start":"node main.ts"},"type":"module","version":"1.0.0"}
